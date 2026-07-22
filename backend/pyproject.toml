@@ -3,7 +3,7 @@ name = "ipms-backend"
 version = "0.1.0"
 description = "Backend API for the Intelligent Prescription Management System built with FastAPI."
 authors = [
-    {name = "pawansinghparmar",email = "pawansinghparmar08@gmail.com"}
+    {name = "pawan singh parmar",email = "pawansinghparmar08@gmail.com"}
 ]
 readme = "README.md"
 requires-python = ">=3.11,<4.0"
@@ -23,6 +23,8 @@ dependencies = [
     "orjson (>=3.11.9,<4.0.0)",
 ]
 
+[tool.poetry]
+package-mode = false
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
@@ -33,16 +35,15 @@ black = ">=26.5.1"
 pytest = ">=9.1.1"
 httpx = ">=0.28.1"
 ruff = ">=0.15.21"
-
+pre-commit = "^4.6.0"
 
 # -----------------------------
 # Tool configurations start here
 # -----------------------------
-pre-commit = "^4.6.0"
-
 [tool.black]
 line-length = 88
 target-version = ["py311"]
+skip-string-normalization = false
 
 [tool.ruff]
 line-length = 88
@@ -56,6 +57,12 @@ select = [
     "I",  # import sorting
     "UP", # pyupgrade
     "B",  # bugbear
+    "C4",
+    "SIM",
+    "N",
+]
+ignore = [
+    "B008",
 ]
 
 [tool.ruff.format]
@@ -65,3 +72,10 @@ indent-style = "space"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["app"]
+
+[tool.coverage.report]
+show_missing = true
